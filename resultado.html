@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resultado - Achafone</title>
+    <link rel="icon" type="image/png" href="incone imagem oficial.png">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="Resultado da localização - Achafone">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+      .result-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        background: radial-gradient(1200px 600px at 20% 0%, #0d0f14 0%, var(--bg) 40%, #090a0e 100%);
+      }
+      
+      .result-card {
+        width: min(400px, 100%);
+        background: linear-gradient(180deg, rgba(18,19,24,.95), rgba(18,19,24,.85));
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 25px 50px rgba(0,0,0,.4);
+        backdrop-filter: blur(10px);
+        text-align: center;
+      }
+      
+      .result-icon {
+        margin-bottom: 1.5rem;
+      }
+      
+      .result-icon img {
+        width: 100px;
+        height: 100px;
+        border-radius: 24px;
+        box-shadow: 0 16px 40px rgba(0,0,0,.5);
+      }
+      
+      .result-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: var(--accent);
+      }
+      
+      .result-info {
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+      
+      .result-message {
+        color: var(--muted);
+        line-height: 1.5;
+        margin-bottom: 2rem;
+      }
+      
+      .back-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: .75rem 1.5rem;
+        border-radius: 12px;
+        border: 0;
+        font-weight: 600;
+        background: linear-gradient(180deg, var(--accent), var(--accent-2));
+        color: #06130d;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform .08s ease, filter .2s ease, box-shadow .2s ease;
+      }
+      
+      .back-button:hover {
+        box-shadow: 0 8px 20px rgba(57,195,122,.25);
+        transform: translateY(-1px);
+      }
+      
+      .back-button:active {
+        transform: scale(.98);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="result-container">
+      <div class="result-card">
+        <div class="result-icon">
+          <img src="incone imagem oficial.png" alt="Resultado Achafone">
+        </div>
+        
+        <h1 class="result-title">Resultado da Localização</h1>
+        
+        <div id="state-info" class="result-info"></div>
+        
+        <div id="result-message" class="result-message"></div>
+        
+        <a href="index.html" class="back-button">Voltar</a>
+      </div>
+    </div>
+    
+    <script>
+      // Obter parâmetros da URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const ddd = urlParams.get('ddd');
+      const estado = urlParams.get('estado');
+      
+      // Mapeamento de DDD para estados
+      const dddToState = {
+        "11": "SP","12": "SP","13": "SP","14": "SP","15": "SP","16": "SP","17": "SP","18": "SP","19": "SP",
+        "21": "RJ","22": "RJ","24": "RJ",
+        "27": "ES","28": "ES",
+        "31": "MG","32": "MG","33": "MG","34": "MG","35": "MG","37": "MG","38": "MG",
+        "41": "PR","42": "PR","43": "PR","44": "PR","45": "PR","46": "PR",
+        "47": "SC","48": "SC","49": "SC",
+        "51": "RS","53": "RS","54": "RS","55": "RS",
+        "61": "DF",
+        "62": "GO","64": "GO",
+        "63": "TO",
+        "65": "MT","66": "MT",
+        "67": "MS",
+        "68": "AC",
+        "69": "RO",
+        "71": "BA","73": "BA","74": "BA","75": "BA","77": "BA",
+        "81": "PE","87": "PE",
+        "82": "AL",
+        "83": "PB",
+        "84": "RN",
+        "85": "CE","88": "CE",
+        "86": "PI","89": "PI",
+        "91": "PA","93": "PA","94": "PA",
+        "92": "AM","97": "AM",
+        "95": "RR",
+        "96": "AP",
+        "98": "MA","99": "MA"
+      };
+      
+      const stateNames = {
+        AC: "Acre", AL: "Alagoas", AP: "Amapá", AM: "Amazonas", BA: "Bahia", CE: "Ceará",
+        DF: "Distrito Federal", ES: "Espírito Santo", GO: "Goiás", MA: "Maranhão", MT: "Mato Grosso",
+        MS: "Mato Grosso do Sul", MG: "Minas Gerais", PA: "Pará", PB: "Paraíba", PR: "Paraná",
+        PE: "Pernambuco", PI: "Piauí", RJ: "Rio de Janeiro", RN: "Rio Grande do Norte",
+        RS: "Rio Grande do Sul", RO: "Rondônia", RR: "Roraima", SC: "Santa Catarina",
+        SP: "São Paulo", SE: "Sergipe", TO: "Tocantins"
+      };
+      
+      // Exibir resultados
+      if (ddd && estado) {
+        const estadoNome = stateNames[estado] || estado;
+        document.getElementById('state-info').textContent = 
+          `DDD ${ddd} identificado: ${estado} • ${estadoNome}.`;
+        
+        // Simular loading de 27 segundos antes de mostrar a mensagem final
+        setTimeout(() => {
+          document.getElementById('result-message').textContent = 
+            "Servidor de conexão está fora de alcance. Você precisa desbloquear para ter acesso à geolocalização em tempo real.";
+        }, 27000);
+      } else {
+        document.getElementById('state-info').textContent = 
+          "Nenhum resultado encontrado.";
+        document.getElementById('result-message').textContent = 
+          "Volte à página inicial e tente novamente.";
+      }
+    </script>
+  </body>
+</html>

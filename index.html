@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Achafone</title>
+    <link rel="icon" type="image/png" href="incone imagem oficial.png">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="Achafone: identifique o estado de um telefone pelo DDD e localize números.">
+    <link rel="preload" href="styles.css" as="style">
+    <link rel="preload" href="script.js" as="script">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div id="splash" class="splash">
+      <img src="incone imagem oficial.png" alt="Achafone" class="splash-logo" width="180" height="180">
+      <div class="splash-title">Achafone</div>
+      <div class="splash-progress-wrap" aria-hidden="true">
+        <div id="splash-progress" class="splash-progress"></div>
+      </div>
+      <div class="splash-text" aria-live="polite">Carregando...</div>
+    </div>
+    <main class="app-main" role="main">
+      <section class="card">
+        <div class="form-icon">
+          <img src="incone imagem oficial.png" alt="Achafone" width="80" height="80">
+        </div>
+        <form id="phone-form" class="form">
+          <input id="phone-input" name="phone" class="input" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Digite o número de telefone" required>
+          <button type="submit" class="button">Localizar</button>
+        </form>
+        <div id="result" class="result" aria-live="polite" hidden>
+          <div class="result-icon">
+            <img src="incone imagem oficial.png" alt="Resultado" width="80" height="80">
+          </div>
+          <div id="state-result" class="state-result"></div>
+          <div id="final-result" class="final-result"></div>
+        </div>
+      </section>
+    </main>
+    <div id="overlay" class="overlay" hidden>
+      <div class="overlay-content" role="alert" aria-live="assertive">
+        <div class="spinner" aria-hidden="true"></div>
+        <div class="progress-wrap">
+          <div id="progress" class="progress"></div>
+        </div>
+        <p class="overlay-text">Localizando número...</p>
+      </div>
+    </div>
+    <footer class="app-footer" role="contentinfo">
+      <small>© Achafone</small>
+    </footer>
+    <script src="script.js" defer></script>
+  </body>
+</html>
